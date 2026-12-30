@@ -90,12 +90,13 @@ document.getElementById('tg-form').addEventListener('submit', function (e) {
 
     const message = `Новая заявка с сайта:\nИмя: ${name}\nТелефон: ${phone}\n${details}\nОборудование: ${helpBuy}\nРасчет: ${price}`;
 
-    if (TOKEN === '8642417739:AAG2wYw4nrtMwoVW2QjHl0w-aLqQWZB63do') {
+        if (TOKEN === 'ВАШ_ТОКЕН_БОТА') {
         alert(`Тестовая заявка (бот еще не подключен):\n\n${message}`);
         return;
     }
 
     fetch(`https://telegram.org{TOKEN}/sendMessage`, {
+
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
