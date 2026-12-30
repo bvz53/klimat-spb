@@ -22,8 +22,36 @@
     </header>
 
     <main>
-               <section class="hero">
-            <div class="air-flow-bg" id="air-bg"></div>
+                     <section class="hero" id="hero-scene">
+            <!-- Кондиционер на стене на заднем плане -->
+            <div class="wall-ac" id="wall-ac" aria-hidden="true">
+                <div class="wall-ac-body">
+                    <div class="wall-ac-intake"></div>
+                    <div class="wall-ac-panel">
+                        <span class="wall-ac-brand">INVERTER</span>
+                        <div class="wall-ac-led">
+                            <span id="wall-ac-temp">21°</span>
+                            <i class="led-dot"></i>
+                        </div>
+                    </div>
+                    <div class="wall-ac-mouth">
+                        <div class="wall-ac-flap"></div>
+                    </div>
+                </div>
+
+                <!-- Мягкие потоки воздуха на фоне -->
+                <div class="air-streams">
+                    <svg viewBox="0 0 600 260" fill="none" preserveAspectRatio="none">
+                        <path class="stream-line s1" d="M120 0 C110 80, 60 150, 10 240" />
+                        <path class="stream-line s2" d="M210 0 C200 90, 170 160, 130 250" />
+                        <path class="stream-line s3" d="M300 0 C300 90, 300 170, 300 260" />
+                        <path class="stream-line s4" d="M390 0 C400 90, 430 160, 470 250" />
+                        <path class="stream-line s5" d="M480 0 C490 80, 540 150, 590 240" />
+                    </svg>
+                    <div class="air-glow"></div>
+                </div>
+            </div>
+
             <div class="container hero-grid">
                 <div>
                     <div class="location-tag">Санкт-Петербург и Ленинградская область</div>
@@ -35,37 +63,39 @@
                     </div>
                 </div>
 
-                <!-- Интерактивный минималистичный сплит-блок -->
-                <div class="ac-showcase">
-                    <div class="ac-unit" id="ac-unit">
-                        <div class="ac-top-line"></div>
-                        <div class="ac-display">
-                            <span class="ac-temp" id="ac-temp">21°</span>
-                            <span class="ac-mode-dot" id="ac-dot"></span>
+                <!-- Реалистичный пульт управления -->
+                <div class="remote-wrap">
+                    <div class="remote">
+                        <div class="remote-ir"></div>
+                        <div class="remote-screen" id="remote-screen">
+                            <div class="screen-top">
+                                <span id="screen-mode-label">COOL ❄</span>
+                                <span>AUTO FAN</span>
+                            </div>
+                            <div class="screen-main">
+                                <span class="screen-temp" id="screen-temp">21</span>
+                                <span class="screen-unit">°C</span>
+                            </div>
+                            <div class="screen-bottom">ON · SET</div>
                         </div>
-                        <div class="ac-louver" id="ac-louver"></div>
-                        <div class="ac-breeze" id="ac-breeze">
-                            <span></span><span></span><span></span>
-                        </div>
-                    </div>
 
-                    <div class="ac-controls-bar">
-                        <span class="ac-hint">Тест климата:</span>
-                        <div class="ac-btns">
-                            <button type="button" class="ac-btn active" data-mode="cool">Холод 21°</button>
-                            <button type="button" class="ac-btn" data-mode="heat">Тепло 26°</button>
-                            <button type="button" class="ac-btn" data-mode="off">Выкл</button>
+                        <div class="remote-controls">
+                            <button type="button" class="r-btn r-power" id="btn-power" title="Вкл/Выкл">⏻</button>
+                            <div class="r-temp-rocker">
+                                <button type="button" class="r-btn" id="btn-temp-up">▲</button>
+                                <span>TEMP</span>
+                                <button type="button" class="r-btn" id="btn-temp-down">▼</button>
+                            </div>
+                            <div class="r-modes">
+                                <button type="button" class="r-btn active" data-ac-mode="cool">Холод</button>
+                                <button type="button" class="r-btn" data-ac-mode="heat">Тепло</button>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="hero-mini-notes">
-                        <span>✓ Без наценок фирм</span>
-                        <span>✓ Чистое бурение с пылесосом</span>
-                        <span>✓ Гарантия на монтаж</span>
                     </div>
                 </div>
             </div>
         </section>
+
 
 
                <section class="section" id="calc">
