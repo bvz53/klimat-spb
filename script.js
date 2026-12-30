@@ -94,8 +94,9 @@ document.getElementById('tg-form').addEventListener('submit', function (e) {
         alert(`Тестовая заявка (бот еще не подключен):\n\n${message}`);
         return;
     }
+const url = 'https://api.' + 'telegram.org/bot' + TOKEN + '/sendMessage';
 
-    fetch(`https://telegram.org{TOKEN}/sendMessage`, {
+    fetch(url, {
 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
