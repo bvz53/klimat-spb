@@ -119,32 +119,70 @@ const url = 'https://api.' + 'telegram.org/bot' + TOKEN + '/sendMessage';
     });
 });
 // Интерактивный пульт кондиционера
-const acUnit = document.getElementById('ac-unit');
-const acTemp = document.getElementById('ac-temp');
-const airBg = document.getElementById('air-bg');
-const acBtns = document.querySelectorAll('.ac-btn');
+// Интерактивный пульт ДУ и настенный кондиционер
+const wallAc = document.getElementById('wall-ac');
+const wallAcTemp = document.getElementById('wall-ac-temp');
+const remoteScreen = document.getElementById('remote-screen');
+const screenTemp = document.getElementById('screen-temp');
+const screenModeLabel = document.getElementById('screen-mode-label');
+const btnPower = document.getElementById('btn-power');
+const btnUp = document.getElementById('btn-temp-up');
+const btnDown = document.getElementById('btn-temp-down');
+const modeBtns = document.querySelectorAll('[data-ac-mode]');
 
-if (acUnit && acBtns.length) {
-    acBtns.forEach(btn => {
+if (wallAc && btnPower) {
+    let isAcOn = true;
+    let acMode = 'cool';
+    let currentTemp = 21;
+
+    function syncAc() {
+        wallAc.classList.remove('heat', 'off');
+        remoteScreen.classList.remove('off');
+
+        if (!isAcOn) {
+            wallAc.classList.add('off');
+            remoteScreen.classList.add('off');
+            wallAcTemp.textContent = '--°';
+            screenTemp.textContent = '--';
+            return;
+        }
+
+        if (acMode === 'heat') {
+            wallAc.classList.add('heat');
+            screenModeLabel.textContent = 'HEAT ☀';
+        } else {
+            screenModeLabel.textContent = 'COOL ❄';
+        }
+
+        wallAcTemp.textContent = currentTemp + '°';
+        screenTemp.textContent = currentTemp;
+    }
+
+    btnPower.addEventListener('click', () => {
+        isAcOn = !isAcOn;
+        syncAc();
+    });
+
+    btnUp.addEventListener('click', () => {
+        if (!isAcOn) isAcOn = true;
+        if (currentTemp < 30) currentTemp++;
+        syncAc();
+    });
+
+    btnDown.addEventListener('click', () => {
+        if (!isAcOn) isAcOn = true;
+        if (currentTemp > 16) currentTemp--;
+        syncAc();
+    });
+
+    modeBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            acBtns.forEach(b => b.classList.remove('active'));
+            if (!isAcOn) isAcOn = true;
+            modeBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            const mode = btn.dataset.mode;
-            acUnit.classList.remove('heat', 'off');
-            airBg.classList.remove('heat', 'off');
-
-            if (mode === 'cool') {
-                acTemp.textContent = '21°';
-            } else if (mode === 'heat') {
-                acUnit.classList.add('heat');
-                airBg.classList.add('heat');
-                acTemp.textContent = '26°';
-            } else {
-                acUnit.classList.add('off');
-                airBg.classList.add('off');
-                acTemp.textContent = '--°';
-            }
+            acMode = btn.dataset.acMode;
+            currentTemp = acMode === 'heat' ? 26 : 21;
+            syncAc();
         });
     });
 }
