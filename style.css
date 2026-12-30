@@ -982,4 +982,131 @@ h1 {
         border-radius: 8px;
     }
 }
+/* Чекбоксы списком в калькуляторе */
+.checkbox-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Блок расходных материалов */
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.material-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.mat-badge {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.material-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.material-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Блок коммерческого предложения */
+.kp-banner {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+}
+
+.kp-content h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.kp-content p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.kp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.kp-list li::before {
+    content: "— ";
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.kp-action-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.kp-box-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.kp-box-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.kp-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Адаптация новых блоков под планшеты и смартфоны */
+@media (max-width: 860px) {
+    .kp-banner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .materials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kp-banner {
+        padding: 22px;
+    }
+}
 
