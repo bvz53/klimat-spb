@@ -494,6 +494,10 @@ h1 {
     display: none;
 }
 
+.radio-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 /* Адаптация: планшеты */
 @media (max-width: 860px) {
     .hero-grid,
@@ -540,9 +544,11 @@ h1 {
         padding: 20px;
     }
 
-    .radio-grid {
+        .radio-grid,
+    .radio-grid-3 {
         grid-template-columns: 1fr;
     }
+
 
     .service-row {
         flex-direction: column;
