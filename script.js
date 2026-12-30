@@ -1,5 +1,6 @@
 const TOKEN = '8642417739:AAG2wYw4nrtMwoVW2QjHl0w-aLqQWZB63do';
-const CHAT_ID = '1152101502';
+const CHAT_ID = '1145689682';
+const ACCESS_KEY = '90a9eb8e-644d-4269-87ca-7e060cf91178';
 
 let basePrice = 12000;
 let selectedService = 'Монтаж сплит-системы (под ключ)';
@@ -18,8 +19,6 @@ const totalPriceEl = document.getElementById('total-price');
 const breakdownEl = document.getElementById('calc-breakdown');
 const helpBuyCheckbox = document.getElementById('need-help-buy');
 const needKpCheckbox = document.getElementById('need-kp');
-
-
 
 function updatePrice() {
     let total = basePrice;
@@ -76,11 +75,36 @@ wallBtns.forEach(btn => {
 trackSlider.addEventListener('input', updatePrice);
 strobeSlider.addEventListener('input', updatePrice);
 
+// Маска ввода телефона +7 (___) ___-__-__
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', function (e) {
+    let digits = e.target.value.replace(/\D/g, '');
+    if (!digits) {
+        e.target.value = '';
+        return;
+    }
+    if (digits[0] === '8' || digits[0] === '7') {
+        digits = digits.slice(1);
+    }
+    let formatted = '+7';
+    if (digits.length > 0) formatted += ' (' + digits.substring(0, 3);
+    if (digits.length >= 4) formatted += ') ' + digits.substring(3, 6);
+    if (digits.length >= 7) formatted += '-' + digits.substring(6, 8);
+    if (digits.length >= 9) formatted += '-' + digits.substring(8, 10);
+    e.target.value = formatted;
+});
+
+// Отправка заявки
 document.getElementById('tg-form').addEventListener('submit', function (e) {
     e.preventDefault();
 
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.textContent = 'Отправка...';
+    submitBtn.disabled = true;
+
     const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
+    const phone = phoneInput.value.trim();
     const price = totalPriceEl.textContent;
     const helpBuy = helpBuyCheckbox.checked ? 'Да, нужен подбор техники' : 'Своя техника';
     const needKp = needKpCheckbox && needKpCheckbox.checked ? 'Да, подготовить КП / смету' : 'Нет';
@@ -92,38 +116,55 @@ document.getElementById('tg-form').addEventListener('submit', function (e) {
         details += `\nДлина штробы: ${strobeSlider.value} м`;
     }
 
-    const message = `Новая заявка с сайта:\nИмя: ${name}\nТелефон: ${phone}\n${details}\nОборудование: ${helpBuy}\nКП / смета: ${needKp}\nРасчет: ${price}`;
+    const fullMessage = `Имя: ${name}\nТелефон: ${phone}\n${details}\nОборудование: ${helpBuy}\nКП / смета: ${needKp}\nРасчет на сайте: ${price}`;
+
+      const w3Url = ['https://api', 'web3forms', 'com/submit'].join('.');
 
 
-        if (TOKEN === 'ВАШ_ТОКЕН_БОТА') {
-        alert(`Тестовая заявка (бот еще не подключен):\n\n${message}`);
-        return;
-    }
-const url = 'https://api.' + 'telegram.org/bot' + TOKEN + '/sendMessage';
-
-    fetch(url, {
-
+    fetch(w3Url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
         body: JSON.stringify({
-            chat_id: CHAT_ID,
-            text: message
+            access_key: ACCESS_KEY,
+            subject: `Новая заявка с сайта: ${name} (${price})`,
+            from_name: 'Сайт Климат СПб',
+            message: fullMessage
         })
     })
-    .then(res => {
-        if (res.ok) {
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
             alert('Заявка отправлена! Владимир Владимирович скоро перезвонит.');
             this.reset();
             updatePrice();
         } else {
-            alert('Не удалось отправить. Позвоните по номеру +7 (921) 560-51-44.');
+            alert('Не удалось отправить заявку. Позвоните по номеру +7 (921) 560-51-44.');
         }
     })
     .catch(() => {
         alert('Ошибка сети. Позвоните по номеру +7 (921) 560-51-44.');
+    })
+    .finally(() => {
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
     });
+
+    if (TOKEN && TOKEN !== 'ВСТАВЬ_СЮДА_ТОКЕН_БОТА') {
+        const tgUrl = 'https://api.' + 'telegram.org/bot' + TOKEN + '/sendMessage';
+        fetch(tgUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: `Новая заявка с сайта:\n${fullMessage}`
+            })
+        }).catch(() => {});
+    }
 });
-// Интерактивный пульт кондиционера
+
 // Интерактивный пульт ДУ и настенный кондиционер
 const wallAc = document.getElementById('wall-ac');
 const wallAcTemp = document.getElementById('wall-ac-temp');
