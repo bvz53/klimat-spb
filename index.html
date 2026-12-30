@@ -52,34 +52,57 @@
             </div>
         </section>
 
-        <section class="section" id="calc">
+               <section class="section" id="calc">
             <div class="container">
                 <div class="section-header">
-                    <h2>Калькулятор и заявка</h2>
-                    <p>Выберите параметры вашей задачи, чтобы узнать примерную стоимость, и оставьте номер для консультации.</p>
+                    <h2>Калькулятор стоимости монтажа</h2>
+                    <p>Укажите условия на объекте, чтобы рассчитать предварительную смету. Точную цену назову по телефону или при бесплатном замере.</p>
                 </div>
 
                 <div class="calc-wrapper">
                     <div class="calc-controls">
                         <div class="control-group">
-                            <label class="control-label">1. Что нужно сделать?</label>
+                            <label class="control-label">1. Вид работ</label>
                             <div class="radio-grid" id="service-options">
-                                <button type="button" class="option-btn active" data-price="12000" data-name="Стандартный монтаж сплит-системы">Установка кондиционера</button>
-                                <button type="button" class="option-btn" data-price="8000" data-name="Закладка трассы (1 этап)">Трасса в штробу (ремонт)</button>
+                                <button type="button" class="option-btn active" data-price="12000" data-name="Монтаж сплит-системы (под ключ)">Установка сплит-системы</button>
+                                <button type="button" class="option-btn" data-price="8000" data-name="Закладка трассы (1 этап в ремонт)">Закладка трассы (в ремонт)</button>
                                 <button type="button" class="option-btn" data-price="5500" data-name="Монтаж бризера / вентиляции">Бризер или вентиляция</button>
-                                <button type="button" class="option-btn" data-price="3500" data-name="Чистка и заправка">Чистка и сервис</button>
+                                <button type="button" class="option-btn" data-price="3500" data-name="Чистка, ТО и заправка">Чистка и обслуживание</button>
                             </div>
                         </div>
 
-                        <div class="control-group" id="track-group">
-                            <div class="range-head">
-                                <label class="control-label" for="track-length">2. Длина трассы (от внутреннего до наружного блока)</label>
-                                <span class="range-val"><span id="track-val">3</span> м</span>
+                        <div id="mount-details">
+                            <div class="control-group">
+                                <label class="control-label">2. Материал стен (бурение и штробление)</label>
+                                <div class="radio-grid radio-grid-3" id="wall-options">
+                                    <button type="button" class="option-btn active" data-wall="Газобетон / пеноблок" data-hole="0" data-strobe-rate="1000">Газобетон / блок</button>
+                                    <button type="button" class="option-btn" data-wall="Кирпич" data-hole="1000" data-strobe-rate="1500">Кирпич</button>
+                                    <button type="button" class="option-btn" data-wall="Монолит / железобетон" data-hole="2000" data-strobe-rate="2500">Бетон / монолит</button>
+                                </div>
                             </div>
-                            <input type="range" id="track-length" min="3" max="15" value="3" class="slider">
-                            <div class="range-hints">
-                                <span>3 м (входит в базу)</span>
-                                <span>15 м</span>
+
+                            <div class="control-group">
+                                <div class="range-head">
+                                    <label class="control-label" for="track-length">3. Общая длина трассы</label>
+                                    <span class="range-val"><span id="track-val">3</span> м</span>
+                                </div>
+                                <input type="range" id="track-length" min="3" max="15" value="3" class="slider">
+                                <div class="range-hints">
+                                    <span>3 м (входит в базу)</span>
+                                    <span>15 м (+1 500 ₽/м)</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <div class="range-head">
+                                    <label class="control-label" for="strobe-length">4. Длина штробы (если прячем трассу в стену)</label>
+                                    <span class="range-val"><span id="strobe-val">0</span> м</span>
+                                </div>
+                                <input type="range" id="strobe-length" min="0" max="10" value="0" class="slider">
+                                <div class="range-hints">
+                                    <span>0 м (в коробе по стене)</span>
+                                    <span>10 м</span>
+                                </div>
                             </div>
                         </div>
 
@@ -90,22 +113,24 @@
                             </label>
                         </div>
                     </div>
+
                     <div class="calc-summary">
                         <div class="summary-top">
                             <span class="summary-label">Ориентировочная стоимость</span>
                             <div class="summary-price" id="total-price">12 000 ₽</div>
-                            <p class="summary-note">Точную смету назову по телефону или при бесплатном выезде на замер.</p>
+                            <p class="summary-note" id="calc-breakdown">Базовый монтаж, трасса до 3 м, газобетон, без штробления.</p>
                         </div>
 
                         <form id="tg-form" class="summary-form">
                             <input type="text" id="name" placeholder="Ваше имя" required>
                             <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
-                            <button type="submit" class="btn btn-full">Обсудить с Владимиром</button>
+                            <button type="submit" class="btn btn-full">Отправить расчет Владимиру</button>
                         </form>
                     </div>
                 </div>
             </div>
         </section>
+
 
         <!-- Краткий прайс -->
         <section class="section section-muted">
