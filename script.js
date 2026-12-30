@@ -118,3 +118,33 @@ const url = 'https://api.' + 'telegram.org/bot' + TOKEN + '/sendMessage';
         alert('Ошибка сети. Позвоните по номеру +7 (921) 560-51-44.');
     });
 });
+// Интерактивный пульт кондиционера
+const acUnit = document.getElementById('ac-unit');
+const acTemp = document.getElementById('ac-temp');
+const airBg = document.getElementById('air-bg');
+const acBtns = document.querySelectorAll('.ac-btn');
+
+if (acUnit && acBtns.length) {
+    acBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            acBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const mode = btn.dataset.mode;
+            acUnit.classList.remove('heat', 'off');
+            airBg.classList.remove('heat', 'off');
+
+            if (mode === 'cool') {
+                acTemp.textContent = '21°';
+            } else if (mode === 'heat') {
+                acUnit.classList.add('heat');
+                airBg.classList.add('heat');
+                acTemp.textContent = '26°';
+            } else {
+                acUnit.classList.add('off');
+                airBg.classList.add('off');
+                acTemp.textContent = '--°';
+            }
+        });
+    });
+}
