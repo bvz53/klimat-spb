@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блинов Владимир Владимирович — Монтаж кондиционеров и вентиляции в СПб и ЛО</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-name">Блинов Владимир Владимирович</span>
+                <span class="brand-sub">Частный мастер · СПб и ЛО</span>
+            </div>
+            <div class="header-contacts">
+                <a href="tel:+79215605144" class="phone">+7 (921) 560-51-44</a>
+                <a href="#calc" class="btn btn-outline btn-sm">Рассчитать цену</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="location-tag">Санкт-Петербург и Ленинградская область</div>
+                    <h1>Монтаж кондиционеров и вентиляции без посредников</h1>
+                    <p class="lead">Работаю лично на себя. Приезжаю со своим профессиональным инструментом, аккуратно бурю с пылесосом, соблюдаю технологию вакуумирования и отвечаю за результат собственной репутацией.</p>
+                    <div class="hero-actions">
+                        <a href="#calc" class="btn">Рассчитать стоимость</a>
+                        <a href="tel:+79215605144" class="btn btn-ghost">Позвонить напрямую</a>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="stat-item">
+                        <span class="stat-title">Без наценок фирм</span>
+                        <span class="stat-desc">Вы платите только за реальную работу и качественные материалы по ГОСТу.</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-title">Чистый монтаж</span>
+                        <span class="stat-desc">Промышленный пылесос и укрывная пленка — сохраняю чистоту после ремонта.</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-title">Гарантия на работы</span>
+                        <span class="stat-desc">Обязательное вакуумирование и проверка герметичности перед запуском.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="calc">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Калькулятор и заявка</h2>
+                    <p>Выберите параметры вашей задачи, чтобы узнать примерную стоимость, и оставьте номер для консультации.</p>
+                </div>
+
+                <div class="calc-wrapper">
+                    <div class="calc-controls">
+                        <div class="control-group">
+                            <label class="control-label">1. Что нужно сделать?</label>
+                            <div class="radio-grid" id="service-options">
+                                <button type="button" class="option-btn active" data-price="12000" data-name="Стандартный монтаж сплит-системы">Установка кондиционера</button>
+                                <button type="button" class="option-btn" data-price="8000" data-name="Закладка трассы (1 этап)">Трасса в штробу (ремонт)</button>
+                                <button type="button" class="option-btn" data-price="5500" data-name="Монтаж бризера / вентиляции">Бризер или вентиляция</button>
+                                <button type="button" class="option-btn" data-price="3500" data-name="Чистка и заправка">Чистка и сервис</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group" id="track-group">
+                            <div class="range-head">
+                                <label class="control-label" for="track-length">2. Длина трассы (от внутреннего до наружного блока)</label>
+                                <span class="range-val"><span id="track-val">3</span> м</span>
+                            </div>
+                            <input type="range" id="track-length" min="3" max="15" value="3" class="slider">
+                            <div class="range-hints">
+                                <span>3 м (входит в базу)</span>
+                                <span>15 м</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="need-help-buy">
+                                <span>Нужна помощь с подбором и доставкой техники по оптовой цене</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="calc-summary">
+                        <div class="summary-top">
+                            <span class="summary-label">Ориентировочная стоимость</span>
+                            <div class="summary-price" id="total-price">12 000 ₽</div>
+                            <p class="summary-note">Точную смету назову по телефону или при бесплатном выезде на замер.</p>
+                        </div>
+
+                        <form id="tg-form" class="summary-form">
+                            <input type="text" id="name" placeholder="Ваше имя" required>
+                            <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                            <button type="submit" class="btn btn-full">Обсудить с Владимиром</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Краткий прайс -->
+        <section class="section section-muted">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Основные направления</h2>
+                </div>
+                <div class="services-list">
+                    <div class="service-row">
+                        <div>
+                            <h3>Монтаж настенных сплит-систем</h3>
+                            <p>Установка в квартире или загородном доме, вывод дренажа, вакуумирование трассы.</p>
+                        </div>
+                        <span class="service-price">от 12 000 ₽</span>
+                    </div>
+                    <div class="service-row">
+                        <div>
+                            <h3>Монтаж в два этапа на стадии ремонта</h3>
+                            <p>Штробление стен, прокладка медных труб и кабеля до чистовой отделки, навеска блоков после.</p>
+                        </div>
+                        <span class="service-price">от 8 000 ₽</span>
+                    </div>
+                    <div class="service-row">
+                        <div>
+                            <h3>Вентиляция и приточные комплексы</h3>
+                            <p>Установка бризеров (Tion, Ballu и др.), приточных клапанов и вытяжных каналов.</p>
+                        </div>
+                        <span class="service-price">от 5 500 ₽</span>
+                    </div>
+                    <div class="service-row">
+                        <div>
+                            <h3>Сервисное обслуживание и ремонт</h3>
+                            <p>Антибактериальная чистка, промывка дренажа, диагностика утечек и дозаправка фреоном.</p>
+                        </div>
+                        <span class="service-price">от 3 500 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Портфолио -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Примеры выполненных работ</h2>
+                    <p>Объекты в Санкт-Петербурге и Ленинградской области.</p>
+                </div>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <div class="photo-slot">Фото объекта №1</div>
+                        <p class="photo-caption">ЖК «Чистое небо» — закладка трассы в штробу</p>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="photo-slot">Фото объекта №2</div>
+                        <p class="photo-caption">Всеволожский район — монтаж вентиляции в доме</p>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="photo-slot">Фото объекта №3</div>
+                        <p class="photo-caption">Мурино — установка инверторной сплит-системы</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-name">Блинов Владимир Владимирович</div>
+                <p class="footer-meta">Монтаж кондиционеров и вентиляции · СПб и ЛО · 09:00 – 21:00</p>
+            </div>
+            <div class="footer-links">
+                <a href="tel:+79215605144" class="footer-phone">+7 (921) 560-51-44</a>
+                <div class="messengers">
+                    <a href="https://t.me" target="_blank">Telegram</a>
+                    <span>·</span>
+                    <a href="https://wa.me" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Нижняя панель для смартфонов -->
+    <div class="mobile-dock">
+        <a href="tel:+79215605144" class="dock-call">Позвонить</a>
+        <a href="#calc" class="dock-calc">Рассчитать цену</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
