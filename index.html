@@ -22,7 +22,8 @@
     </header>
 
     <main>
-        <section class="hero">
+               <section class="hero">
+            <div class="air-flow-bg" id="air-bg"></div>
             <div class="container hero-grid">
                 <div>
                     <div class="location-tag">Санкт-Петербург и Ленинградская область</div>
@@ -33,24 +34,39 @@
                         <a href="tel:+79215605144" class="btn btn-ghost">Позвонить напрямую</a>
                     </div>
                 </div>
-                <div class="hero-card">
-                    <div class="stat-item">
-                        <span class="stat-title">Без наценок фирм</span>
-                        <span class="stat-desc">Вы платите только за реальную работу и качественные материалы по ГОСТу.</span>
+
+                <!-- Интерактивный минималистичный сплит-блок -->
+                <div class="ac-showcase">
+                    <div class="ac-unit" id="ac-unit">
+                        <div class="ac-top-line"></div>
+                        <div class="ac-display">
+                            <span class="ac-temp" id="ac-temp">21°</span>
+                            <span class="ac-mode-dot" id="ac-dot"></span>
+                        </div>
+                        <div class="ac-louver" id="ac-louver"></div>
+                        <div class="ac-breeze" id="ac-breeze">
+                            <span></span><span></span><span></span>
+                        </div>
                     </div>
-                    <div class="divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-title">Чистый монтаж</span>
-                        <span class="stat-desc">Промышленный пылесос и укрывная пленка — сохраняю чистоту после ремонта.</span>
+
+                    <div class="ac-controls-bar">
+                        <span class="ac-hint">Тест климата:</span>
+                        <div class="ac-btns">
+                            <button type="button" class="ac-btn active" data-mode="cool">Холод 21°</button>
+                            <button type="button" class="ac-btn" data-mode="heat">Тепло 26°</button>
+                            <button type="button" class="ac-btn" data-mode="off">Выкл</button>
+                        </div>
                     </div>
-                    <div class="divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-title">Гарантия на работы</span>
-                        <span class="stat-desc">Обязательное вакуумирование и проверка герметичности перед запуском.</span>
+
+                    <div class="hero-mini-notes">
+                        <span>✓ Без наценок фирм</span>
+                        <span>✓ Чистое бурение с пылесосом</span>
+                        <span>✓ Гарантия на монтаж</span>
                     </div>
                 </div>
             </div>
         </section>
+
 
                <section class="section" id="calc">
             <div class="container">
