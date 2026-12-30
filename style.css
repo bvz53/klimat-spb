@@ -605,3 +605,220 @@ h1 {
         color: #ffffff;
     }
 }
+/* Интерактивный кондиционер и фоновый поток воздуха */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.air-flow-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 75% 30%, rgba(14, 116, 144, 0.08), transparent 60%);
+    transition: background 0.6s ease;
+    z-index: 0;
+}
+
+.air-flow-bg.heat {
+    background: radial-gradient(circle at 75% 30%, rgba(194, 65, 12, 0.08), transparent 60%);
+}
+
+.air-flow-bg.off {
+    background: transparent;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.ac-showcase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px 22px;
+    box-shadow: 0 12px 30px -15px rgba(28, 25, 23, 0.08);
+}
+
+/* Корпус сплит-блока */
+.ac-unit {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f4f0 100%);
+    border: 1px solid #dcd9d0;
+    border-radius: 12px 12px 18px 18px;
+    height: 92px;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.12);
+    margin-bottom: 36px;
+}
+
+.ac-top-line {
+    height: 2px;
+    background: #eae8e1;
+    border-radius: 2px;
+    width: 100%;
+}
+
+.ac-display {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.ac-temp {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0e7490;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.ac-unit.heat .ac-temp {
+    color: #c2410c;
+}
+
+.ac-unit.off .ac-temp {
+    opacity: 0.2;
+}
+
+.ac-mode-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0e7490;
+    box-shadow: 0 0 8px rgba(14, 116, 144, 0.6);
+    transition: all 0.3s ease;
+}
+
+.ac-unit.heat .ac-mode-dot {
+    background: #c2410c;
+    box-shadow: 0 0 8px rgba(194, 65, 12, 0.6);
+}
+
+.ac-unit.off .ac-mode-dot {
+    background: #a8a29e;
+    box-shadow: none;
+}
+
+/* Подвижная шторка жалюзи */
+.ac-louver {
+    height: 7px;
+    background: #e7e5e4;
+    border: 1px solid #d6d3d1;
+    border-radius: 4px;
+    transform-origin: top center;
+    transform: rotateX(45deg);
+    transition: transform 0.5s ease;
+}
+
+.ac-unit.off .ac-louver {
+    transform: rotateX(0deg);
+}
+
+/* Анимация потоков воздуха */
+.ac-breeze {
+    position: absolute;
+    bottom: -26px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.ac-unit.off .ac-breeze {
+    opacity: 0;
+}
+
+.ac-breeze span {
+    width: 2px;
+    height: 18px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(14, 116, 144, 0.45), transparent);
+    animation: breezeFlow 1.8s infinite ease-in-out;
+}
+
+.ac-unit.heat .ac-breeze span {
+    background: linear-gradient(180deg, rgba(194, 65, 12, 0.45), transparent);
+}
+
+.ac-breeze span:nth-child(2) {
+    animation-delay: 0.4s;
+    height: 22px;
+}
+
+.ac-breeze span:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+@keyframes breezeFlow {
+    0% {
+        transform: translateY(-4px) scaleY(0.7);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(10px) scaleY(1.1);
+        opacity: 0;
+    }
+}
+
+/* Кнопки пульта под блоком */
+.ac-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.ac-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.ac-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.ac-btn {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ac-btn:hover {
+    border-color: var(--muted);
+}
+
+.ac-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.hero-mini-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
