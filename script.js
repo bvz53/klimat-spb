@@ -17,6 +17,9 @@ const strobeVal = document.getElementById('strobe-val');
 const totalPriceEl = document.getElementById('total-price');
 const breakdownEl = document.getElementById('calc-breakdown');
 const helpBuyCheckbox = document.getElementById('need-help-buy');
+const needKpCheckbox = document.getElementById('need-kp');
+
+
 
 function updatePrice() {
     let total = basePrice;
@@ -80,6 +83,7 @@ document.getElementById('tg-form').addEventListener('submit', function (e) {
     const phone = document.getElementById('phone').value.trim();
     const price = totalPriceEl.textContent;
     const helpBuy = helpBuyCheckbox.checked ? 'Да, нужен подбор техники' : 'Своя техника';
+    const needKp = needKpCheckbox && needKpCheckbox.checked ? 'Да, подготовить КП / смету' : 'Нет';
 
     let details = `Услуга: ${selectedService}`;
     if (mountDetails.style.display !== 'none') {
@@ -88,7 +92,8 @@ document.getElementById('tg-form').addEventListener('submit', function (e) {
         details += `\nДлина штробы: ${strobeSlider.value} м`;
     }
 
-    const message = `Новая заявка с сайта:\nИмя: ${name}\nТелефон: ${phone}\n${details}\nОборудование: ${helpBuy}\nРасчет: ${price}`;
+    const message = `Новая заявка с сайта:\nИмя: ${name}\nТелефон: ${phone}\n${details}\nОборудование: ${helpBuy}\nКП / смета: ${needKp}\nРасчет: ${price}`;
+
 
         if (TOKEN === 'ВАШ_ТОКЕН_БОТА') {
         alert(`Тестовая заявка (бот еще не подключен):\n\n${message}`);
